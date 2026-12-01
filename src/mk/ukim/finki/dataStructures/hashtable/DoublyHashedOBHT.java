@@ -18,11 +18,16 @@ public class DoublyHashedOBHT<K extends DoublyHashable<K>, E> extends OBHT<K, E>
     {
         int increment = Math.floorMod(key.stepCode(), capacity());
         if (increment == 0)
+        {
             increment = 1;
+        }
 
         // A coprime step allows probing to reach every bucket.
         while (greatestCommonDivisor(increment, capacity()) != 1)
+        {
             increment++;
+        }
+
         return increment;
     }
 

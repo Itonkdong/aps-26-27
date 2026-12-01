@@ -23,7 +23,10 @@ public class OBHT<K extends Comparable<K>, E>
     public OBHT(int bucketCount)
     {
         if (bucketCount <= 0)
+        {
             throw new IllegalArgumentException("The number of buckets must be positive.");
+        }
+
         buckets = (MapEntry<K, E>[]) new MapEntry<?, ?>[bucketCount];
     }
 
@@ -37,13 +40,17 @@ public class OBHT<K extends Comparable<K>, E>
         return 1;
     }
 
-    /** @return the number of entries currently stored */
+    /**
+     * @return the number of entries currently stored
+     */
     public int size()
     {
         return size;
     }
 
-    /** @return the number of buckets */
+    /**
+     * @return the number of buckets
+     */
     public int capacity()
     {
         return buckets.length;
@@ -69,24 +76,31 @@ public class OBHT<K extends Comparable<K>, E>
      */
     public int search(K key)
     {
-        int bucket = hash(key);
+        int bucketIndex = hash(key);
         int increment = step(key);
         for (int visited = 0; visited < buckets.length; visited++)
         {
-            MapEntry<K, E> entry = buckets[bucket];
+            MapEntry<K, E> entry = buckets[bucketIndex];
             if (entry == null)
+            {
                 return NONE;
+            }
+
             if (entry != former && entry.key.equals(key))
-                return bucket;
-            bucket = (bucket + increment) % buckets.length;
+            {
+                return bucketIndex;
+            }
+
+            bucketIndex = (bucketIndex + increment) % buckets.length;
         }
+
         return NONE;
     }
 
     /**
      * Inserts a key-value pair, replacing the value if the key exists.
      *
-     * @param key the entry key
+     * @param key   the entry key
      * @param value the value to store
      * @throws IllegalStateException if a new key cannot fit in the table
      */
@@ -98,16 +112,22 @@ public class OBHT<K extends Comparable<K>, E>
         for (int visited = 0; visited < buckets.length; visited++)
         {
             MapEntry<K, E> entry = buckets[bucket];
+
             if (entry == null)
             {
                 if (free == NONE)
+                {
                     free = bucket;
+                }
                 break;
             }
+
             if (entry == former)
             {
                 if (free == NONE)
+                {
                     free = bucket;
+                }
             }
             else if (entry.key.equals(key))
             {
@@ -117,8 +137,12 @@ public class OBHT<K extends Comparable<K>, E>
             bucket = (bucket + increment) % buckets.length;
         }
 
+
         if (free == NONE)
+        {
             throw new IllegalStateException("The hash table is full.");
+        }
+
         buckets[free] = new MapEntry<>(key, value);
         size++;
     }
@@ -136,6 +160,8 @@ public class OBHT<K extends Comparable<K>, E>
             buckets[bucket] = former;
             size--;
         }
+
+
     }
 
     protected OBHT<K, E> createEmptyTable()
@@ -156,9 +182,13 @@ public class OBHT<K extends Comparable<K>, E>
         {
             MapEntry<K, E> entry = buckets[i];
             if (entry == former)
+            {
                 copy.buckets[i] = copy.former;
+            }
             else if (entry != null)
+            {
                 copy.buckets[i] = new MapEntry<>(entry.key, entry.value);
+            }
         }
         copy.size = size;
         return copy;
@@ -171,10 +201,8 @@ public class OBHT<K extends Comparable<K>, E>
         for (int i = 0; i < buckets.length; i++)
         {
             result.append(i).append(':');
-            if (buckets[i] == former)
-                result.append("former");
-            else if (buckets[i] != null)
-                result.append(buckets[i]);
+            if (buckets[i] == former) result.append("former");
+            else if (buckets[i] != null) result.append(buckets[i]);
             result.append('\n');
         }
         return result.toString();

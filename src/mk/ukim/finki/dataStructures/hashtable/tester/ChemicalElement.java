@@ -2,7 +2,9 @@ package mk.ukim.finki.dataStructures.hashtable.tester;
 
 import mk.ukim.finki.dataStructures.hashtable.DoublyHashable;
 
-/** A chemical-symbol key for the presentation's hash-table demonstrations. */
+/**
+ * A chemical-symbol key for the presentation's hash-table demonstrations.
+ */
 public class ChemicalElement implements DoublyHashable<ChemicalElement>
 {
     private final String symbol;
@@ -10,7 +12,10 @@ public class ChemicalElement implements DoublyHashable<ChemicalElement>
     public ChemicalElement(String symbol)
     {
         if (symbol.isEmpty())
+        {
             throw new IllegalArgumentException("A chemical symbol cannot be empty.");
+        }
+
         this.symbol = Character.toString(Character.toUpperCase(symbol.charAt(0)))
                 + (symbol.length() > 1 ? Character.toString(Character.toLowerCase(symbol.charAt(1))) : "");
     }
@@ -37,7 +42,10 @@ public class ChemicalElement implements DoublyHashable<ChemicalElement>
     public boolean equals(Object other)
     {
         if (!(other instanceof ChemicalElement))
+        {
             return false;
+        }
+
         return symbol.equals(((ChemicalElement) other).symbol);
     }
 

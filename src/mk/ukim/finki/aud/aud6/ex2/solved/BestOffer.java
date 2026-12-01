@@ -1,8 +1,6 @@
 package mk.ukim.finki.aud.aud6.ex2.solved;
 
-import mk.ukim.finki.dataStructures.hashtable.CBHT;
-import mk.ukim.finki.dataStructures.hashtable.MapEntry;
-import mk.ukim.finki.dataStructures.sll.SLLNode;
+import java.util.HashMap;
 
 /**
  * <h2>Exercise 2: Best Offer</h2>
@@ -37,12 +35,31 @@ public class BestOffer
      * Finds the highest-paying lecture for the requested date.
      *
      * @param offers the available lecture offers
-     * @param date the query date in dd/mm/yyyy format
+     * @param date   the query date in dd/mm/yyyy format
      * @return a highest-paying offer for the date, or null if none exists
      */
     public Lecture findBest(Lecture[] offers, String date)
     {
-        // TODO: Implement this method.
-        return null;
+        HashMap<String, Lecture> map = new HashMap<>();
+
+        for (Lecture offer : offers)
+        {
+            Lecture insertedLecture = map.get(offer.getDate());
+
+            if (insertedLecture == null)
+            {
+                map.put(offer.getDate(), offer);
+            }
+            else
+            {
+                if (offer.getFee() > insertedLecture.getFee())
+                {
+                    map.put(offer.getDate(), offer);
+                }
+            }
+
+        }
+
+        return map.get(date);
     }
 }

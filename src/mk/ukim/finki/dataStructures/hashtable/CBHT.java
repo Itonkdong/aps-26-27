@@ -21,7 +21,10 @@ public class CBHT<K extends Comparable<K>, E>
     public CBHT(int bucketCount)
     {
         if (bucketCount <= 0)
+        {
             throw new IllegalArgumentException("The number of buckets must be positive.");
+        }
+
         buckets = (SLLNode<MapEntry<K, E>>[]) new SLLNode<?>[bucketCount];
     }
 
@@ -42,7 +45,9 @@ public class CBHT<K extends Comparable<K>, E>
         while (current != null)
         {
             if (current.element.key.equals(key))
+            {
                 return current;
+            }
             current = current.succ;
         }
         return null;
@@ -51,15 +56,16 @@ public class CBHT<K extends Comparable<K>, E>
     /**
      * Inserts a key-value pair, replacing the value if the key exists.
      *
-     * @param key the entry key
+     * @param key   the entry key
      * @param value the value to store
      */
     public void insert(K key, E value)
     {
-        int bucket = hash(key);
-        SLLNode<MapEntry<K, E>> current = buckets[bucket];
+        int bucketIndex = hash(key);
+        SLLNode<MapEntry<K, E>> current = buckets[bucketIndex];
         while (current != null)
         {
+            //update
             if (current.element.key.equals(key))
             {
                 current.element = new MapEntry<>(key, value);
@@ -67,7 +73,9 @@ public class CBHT<K extends Comparable<K>, E>
             }
             current = current.succ;
         }
-        buckets[bucket] = new SLLNode<>(new MapEntry<>(key, value), buckets[bucket]);
+
+        //insert
+        buckets[bucketIndex] = new SLLNode<>(new MapEntry<>(key, value), buckets[bucketIndex]);
     }
 
     /**
@@ -77,17 +85,21 @@ public class CBHT<K extends Comparable<K>, E>
      */
     public void delete(K key)
     {
-        int bucket = hash(key);
+        int bucketIndex = hash(key);
         SLLNode<MapEntry<K, E>> previous = null;
-        SLLNode<MapEntry<K, E>> current = buckets[bucket];
+        SLLNode<MapEntry<K, E>> current = buckets[bucketIndex];
         while (current != null)
         {
             if (current.element.key.equals(key))
             {
                 if (previous == null)
-                    buckets[bucket] = current.succ;
+                {
+                    buckets[bucketIndex] = current.succ;
+                }
                 else
+                {
                     previous.succ = current.succ;
+                }
                 return;
             }
             previous = current;

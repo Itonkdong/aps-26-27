@@ -13,6 +13,15 @@ public class Main
         runCase(3, new int[]{8, 2, 11, 1, 5, 19, 3, 6, 13}, 1, -1, 2);
         runCase(4, new int[]{8, 2, 11, 1, 5, 19, 3, 6, 13}, 19, 13, -1);
         runCase(5, new int[]{42}, 42, -1, -1);
+        runCase(6, new int[]{8, 2, 11, 1, 5, 19, 3, 6, 13}, 11, 8, 13);
+        runCase(7, new int[]{8, 2, 11, 1, 5, 19, 3, 6, 13}, 6, 5, 8); // Successor several levels up.
+        runCase(8, new int[]{8, 2, 11, 1, 5, 19, 3, 6, 13}, 13, 11, 19); // Predecessor several levels up.
+        runCase(9, new int[]{8, 2, 11, 5, 3, 4}, 5, 4, 8); // Only a left child, with a successor above.
+        runCase(10, new int[]{8, 11}, 8, -1, 11); // Root is the minimum.
+        runCase(11, new int[]{8, 6}, 8, 6, -1); // Root is the maximum.
+        runCase(12, new int[]{0, Integer.MIN_VALUE, Integer.MAX_VALUE}, 0, Integer.MIN_VALUE, Integer.MAX_VALUE);
+        runCase(13, new int[]{-10, 10, 0, -2, -3, 2}, 0, -2, 2);
+        runCase(14, new int[]{-10, 10, 0, -2, -3, 2}, -3, -10, -2);
     }
 
     private static void runCase(int number, int[] values, int query, int expectedBefore, int expectedAfter)

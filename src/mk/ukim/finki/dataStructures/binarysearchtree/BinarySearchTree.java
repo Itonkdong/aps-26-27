@@ -37,6 +37,11 @@ public class BinarySearchTree<E extends Comparable<E>>
         root = null;
     }
 
+    public BNode<E> getRoot()
+    {
+        return root;
+    }
+
     /**
      * Insert into the tree; duplicates are ignored.
      *
@@ -44,7 +49,8 @@ public class BinarySearchTree<E extends Comparable<E>>
      */
     public void insert(E x)
     {
-        root = insert(x, root);
+//      root =  insert(x, root);
+        insert(x, root);
     }
 
     /**
@@ -130,7 +136,10 @@ public class BinarySearchTree<E extends Comparable<E>>
     private E elementAt(BNode<E> t)
     {
         if (t == null)
+        {
             return null;
+        }
+
         return t.info;
     }
 
@@ -141,22 +150,54 @@ public class BinarySearchTree<E extends Comparable<E>>
      * @param t the node that roots the tree.
      * @return the new root.
      */
-    private BNode<E> insert(E x, BNode<E> t)
+//    private BNode<E> insert(E x, BNode<E> t)
+    private void insert(E x, BNode<E> t)
     {
+
+//        if (t == null)
+//        {
+//            t = new BNode<E>(x, null, null);
+//        }
+//        else if (x.compareTo(t.info) < 0)
+//        {
+//            t.left = insert(x, t.left);
+//        }
+//        else if (x.compareTo(t.info) > 0)
+//        {
+//            t.right = insert(x, t.right);
+//        }
+//        else ;  // Duplicate; do nothing
+//        return t;
+
+
         if (t == null)
         {
-            t = new BNode<E>(x, null, null);
+            root = new BNode<E>(x, null, null);
+            return;
         }
-        else if (x.compareTo(t.info) < 0)
+
+        if (x.compareTo(t.info) < 0)
         {
-            t.left = insert(x, t.left);
+            if (t.left == null)
+            {
+                t.left = new BNode<E>(x, null, null);
+            }
+            else
+            {
+                insert(x, t.left);
+            }
         }
         else if (x.compareTo(t.info) > 0)
         {
-            t.right = insert(x, t.right);
+            if (t.right == null)
+            {
+                t.right = new BNode<E>(x, null, null);
+            }
+            else
+            {
+                insert(x, t.right);
+            }
         }
-        else ;  // Duplicate; do nothing
-        return t;
     }
 
     /**
@@ -166,11 +207,12 @@ public class BinarySearchTree<E extends Comparable<E>>
      * @param t the node that roots the tree.
      * @return the new root.
      */
-    @SuppressWarnings({"raw", "unchecked"})
-    private BNode<E> remove(Comparable x, BNode<E> t)
+    private BNode<E> remove(E x, BNode<E> t)
     {
         if (t == null)
+        {
             return t;   // Item not found; do nothing
+        }
 
         if (x.compareTo(t.info) < 0)
         {
@@ -180,6 +222,7 @@ public class BinarySearchTree<E extends Comparable<E>>
         {
             t.right = remove(x, t.right);
         }
+        // Hit
         else if (t.left != null && t.right != null)
         { // Two children
             t.info = findMin(t.right).info;
@@ -201,7 +244,7 @@ public class BinarySearchTree<E extends Comparable<E>>
      * @param t the node that roots the tree.
      * @return node containing the smallest item.
      */
-    private BNode<E> findMin(BNode<E> t)
+    public BNode<E> findMin(BNode<E> t)
     {
         if (t == null)
         {
@@ -220,16 +263,18 @@ public class BinarySearchTree<E extends Comparable<E>>
      * @param t the node that roots the tree.
      * @return node containing the largest item.
      */
-    private BNode<E> findMax(BNode<E> t)
+    public BNode<E> findMax(BNode<E> t)
     {
         if (t == null)
         {
             return null;
         }
-        else if (t.right == null)
+
+        if (t.right == null)
         {
             return t;
         }
+
         return findMax(t.right);
     }
 
@@ -243,20 +288,23 @@ public class BinarySearchTree<E extends Comparable<E>>
     private BNode<E> find(E x, BNode<E> t)
     {
         if (t == null)
+        {
             return null;
+
+        }
 
         if (x.compareTo(t.info) < 0)
         {
             return find(x, t.left);
         }
-        else if (x.compareTo(t.info) > 0)
+
+        if (x.compareTo(t.info) > 0)
         {
             return find(x, t.right);
         }
-        else
-        {
-            return t;    // Match
-        }
+
+        return t;    // Match
+
     }
 
     /**
@@ -290,8 +338,5 @@ public class BinarySearchTree<E extends Comparable<E>>
         }
     }
 
-    public BNode<E> getRoot()
-    {
-        return root;
-    }
+
 }

@@ -48,19 +48,20 @@ public class SLLTree<E> implements Tree<E>
 
     public Tree.Node<E> parent(Tree.Node<E> node)
     {
+
         return ((SLLNode<E>) node).parent;
     }
 
     public int childCount(Tree.Node<E> node)
     {
         SLLNode<E> iterator = ((SLLNode<E>) node).firstChild;
-        int num = 0;
+        int count = 0;
         while (iterator != null)
         {
             iterator = iterator.sibling;
-            num++;
+            count++;
         }
-        return num;
+        return count;
     }
 
     public void makeRoot(E elem)

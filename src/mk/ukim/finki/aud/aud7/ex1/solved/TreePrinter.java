@@ -30,6 +30,17 @@ public class TreePrinter<E>
      */
     public void printTree(SLLTree<E> tree)
     {
-        // TODO: Implement this method.
+        printTreeR(tree.root, 0);
+    }
+
+    public void printTreeR(SLLTree<E>.SLLNode<E> node, int indent)
+    {
+
+        if (node == null) return;
+
+        System.out.println(" ".repeat(indent) + node.element);
+
+        printTreeR(node.firstChild, indent + 1);
+        printTreeR(node.sibling, indent);
     }
 }

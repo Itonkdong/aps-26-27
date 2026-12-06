@@ -22,9 +22,15 @@ public class LeafCounter<E>
      * @param root the root of the binary tree, or null for an empty tree
      * @return the number of leaves, or 0 for an empty tree
      */
-    public int leaves(BNode<E> root)
+    public int leaves(BNode<E> node)
     {
-        // TODO: Implement this method.
-        return 0;
+        if (node == null) return 0;
+
+        if (node.left == null && node.right == null)
+        {
+            return 1 + leaves(node.left) + leaves(node.right);
+        }
+
+        return leaves(node.left) + leaves(node.right);
     }
 }

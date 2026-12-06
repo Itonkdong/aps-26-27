@@ -2,6 +2,8 @@ package mk.ukim.finki.dataStructures.tree;
 
 import java.util.Iterator;
 
+
+
 public interface Tree<E> {
 
 	 Tree.Node<E> root();
@@ -20,7 +22,7 @@ public interface Tree<E> {
 
 
 	// //////Inner interface for tree nodes ////////
-	public interface Node<E> {
+	interface Node<E> {
 
 		public E getElement();
 

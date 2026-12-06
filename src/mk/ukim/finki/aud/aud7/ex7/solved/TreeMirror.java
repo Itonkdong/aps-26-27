@@ -22,8 +22,17 @@ public class TreeMirror<E>
      *
      * @param root the root of the binary tree, or null for an empty tree
      */
-    public void mirror(BNode<E> root)
+    public void mirror(BNode<E> node)
     {
-        // TODO: Implement this method.
+        if (node == null) return;
+
+        BNode<E> tmp = node.left;
+        node.left = node.right;
+        node.right = tmp;
+
+        mirror(node.left);
+        mirror(node.right);
+
+
     }
 }

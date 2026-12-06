@@ -8,7 +8,7 @@ import mk.ukim.finki.dataStructures.tree.SLLTree;
  * <h3>Description</h3>
  * <p>Write a method that calculates the degree of a tree: the largest number
  * of children belonging to any one node. A leaf has degree 0.</p>
-
+ *
  * <h3>Source</h3>
  * <p>06_Hierarhiski_Strukturi_Drva.pdf, pages 12-13.</p>
  *
@@ -24,7 +24,28 @@ public class TreeDegree<E>
      */
     public int countMaxChildren(SLLTree<E> tree)
     {
-        // TODO: Implement this method.
-        return 0;
+
+        return countMaxChildrenR(tree, tree.root);
+    }
+
+    public int countMaxChildrenR(SLLTree<E> tree, SLLTree<E>.SLLNode<E> node)
+    {
+
+        if (node == null) return 0;
+
+        int childCount = tree.childCount(node);
+        int max = childCount;
+
+        SLLTree<E>.SLLNode<E> child = node.firstChild;
+        while (child != null)
+        {
+            int currentChildCount = countMaxChildrenR(tree, child);
+            if (currentChildCount > max)
+            {
+                max = currentChildCount;
+            }
+            child = child.sibling;
+        }
+        return max;
     }
 }

@@ -1,5 +1,6 @@
 package mk.ukim.finki.aud.aud8.ex2.solved;
 
+import mk.ukim.finki.dataStructures.binarysearchtree.BNode;
 import mk.ukim.finki.dataStructures.binarysearchtree.BinarySearchTree;
 
 /**
@@ -27,7 +28,48 @@ public class BalanceChecker
      */
     public boolean isBalanced(BinarySearchTree<Integer> tree)
     {
-        // TODO: Implement this method.
-        return false;
+        return isBalancedR(tree.getRoot());
+    }
+
+    public boolean isBalancedR(BNode<Integer> node)
+    {
+        if (node == null) return true;
+
+        int depthLeft = depth(node.left);
+        int depthRight = depth(node.right);
+
+        if (node.left != null)
+        {
+            depthLeft++;
+        }
+
+        if (node.right != null)
+        {
+            depthRight++;
+        }
+
+        int difference = Math.abs(depthLeft - depthRight);
+
+        if (difference > 1)
+        {
+            return false;
+        }
+        return isBalancedR(node.left) && isBalancedR(node.right);
+    }
+
+    public int depth(BNode<Integer> node)
+    {
+
+        if (node == null)
+        {
+            return 0;
+        }
+
+        if (node.right == null && node.left == null)
+        {
+            return 0;
+        }
+
+        return 1 + Math.max(depth(node.left), depth(node.right));
     }
 }

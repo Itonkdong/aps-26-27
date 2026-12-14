@@ -1,0 +1,33 @@
+package mk.ukim.finki.aud.aud9.ex2.solved;
+
+import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyListGraph;
+
+/**
+ * <h2>Exercise 2: Fewest Roads Between Cities</h2>
+ *
+ * <h3>Description</h3>
+ * <p>Given cities connected by two-way roads, find the fewest roads that must
+ * be used to travel from the starting city to the destination.</p>
+ *
+ * <h3>Result</h3>
+ * <p>Return the number of roads, or {@code -1} if no route exists.</p>
+ *
+ * <h3>Source</h3>
+ * <p>08_Grafovi_Voved.pdf, pages 52–55.</p>
+ */
+public class ShortestUnweightedPath
+{
+    /**
+     * Finds the minimum number of edges from the starting city to the destination.
+     *
+     * @param graph the unweighted road graph
+     * @param startCity the starting city
+     * @param endCity the destination city
+     * @return the minimum road count, or -1 if the destination is unreachable
+     */
+    public int shortestPath(AdjacencyListGraph<String> graph, String startCity, String endCity)
+    {
+        // TODO: Implement this method.
+        return -1;
+    }
+}

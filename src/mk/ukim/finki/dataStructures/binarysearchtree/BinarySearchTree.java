@@ -47,10 +47,10 @@ public class BinarySearchTree<E extends Comparable<E>>
      *
      * @param x the item to insert.
      */
-    public void insert(E x)
+    public void insertR(E x)
     {
 //      root =  insert(x, root);
-        insert(x, root);
+        insertR(x, root);
     }
 
     /**
@@ -151,7 +151,7 @@ public class BinarySearchTree<E extends Comparable<E>>
      * @return the new root.
      */
 //    private BNode<E> insert(E x, BNode<E> t)
-    private void insert(E x, BNode<E> t)
+    private void insertR(E x, BNode<E> t)
     {
 
 //        if (t == null)
@@ -184,7 +184,7 @@ public class BinarySearchTree<E extends Comparable<E>>
             }
             else
             {
-                insert(x, t.left);
+                insertR(x, t.left);
             }
         }
         else if (x.compareTo(t.info) > 0)
@@ -195,7 +195,7 @@ public class BinarySearchTree<E extends Comparable<E>>
             }
             else
             {
-                insert(x, t.right);
+                insertR(x, t.right);
             }
         }
     }

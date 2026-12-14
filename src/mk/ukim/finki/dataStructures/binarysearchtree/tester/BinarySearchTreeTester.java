@@ -11,8 +11,8 @@ public class BinarySearchTreeTester
         check(tree.isEmpty() && tree.findMin() == null && tree.findMax() == null,
                 "An empty tree has no minimum or maximum");
         int[] values = {8, 2, 11, 1, 5, 19, 3, 6, 13};
-        for (int value : values) { tree.insert(value); }
-        tree.insert(5);
+        for (int value : values) { tree.insertR(value); }
+        tree.insertR(5);
         check(tree.findMin() == 1 && tree.findMax() == 19, "Minimum and maximum");
         check(tree.find(5).info == 5 && tree.find(4) == null, "Present and absent keys");
         System.out.println("Original tree (sorted):");

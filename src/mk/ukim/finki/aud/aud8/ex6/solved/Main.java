@@ -41,7 +41,7 @@ public class Main
     private static BinarySearchTree<Integer> buildTree(int[] values)
     {
         BinarySearchTree<Integer> tree = new BinarySearchTree<>();
-        for (int value : values) { tree.insert(value); }
+        for (int value : values) { tree.insertR(value); }
         return tree;
     }
 }

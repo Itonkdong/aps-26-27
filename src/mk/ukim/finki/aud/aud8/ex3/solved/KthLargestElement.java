@@ -28,7 +28,13 @@ public class KthLargestElement
      */
     public int kthLargest(BinarySearchTree<Integer> tree, int k)
     {
-        // TODO: Implement this method.
-        return 0;
+        if (k == 1)
+        {
+            return tree.findMax();
+        }
+
+        Integer max = tree.findMax();
+        tree.remove(max);
+        return kthLargest(tree, k - 1);
     }
 }

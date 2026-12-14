@@ -18,7 +18,7 @@ public class Main
     {
         System.out.printf("Case %d: Insertion order %s%n", number, Arrays.toString(values));
         BinarySearchTree<Integer> tree = new BinarySearchTree<>();
-        for (int value : values) { tree.insert(value); }
+        for (int value : values) { tree.insertR(value); }
         try
         {
             int actual = new MaximumLeafPathSum().maxPathSum(tree);

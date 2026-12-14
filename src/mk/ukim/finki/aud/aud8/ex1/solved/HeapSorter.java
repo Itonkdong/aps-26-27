@@ -26,6 +26,14 @@ public class HeapSorter<E extends Comparable<E>>
      */
     public void heapSort(Heap<E> heap, int size)
     {
-        // TODO: Implement this method.
+        heap.buildHeap();
+        for (int i = 0; i < size; i++)
+        {
+            E max = heap.getAt(0);
+            int lastActive = size - 1 - i;
+            heap.setElement(0, heap.getAt(lastActive));
+            heap.setElement(lastActive, max);
+            heap.adjust(0, size - 1 - i);
+        }
     }
 }

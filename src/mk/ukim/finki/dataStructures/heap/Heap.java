@@ -94,7 +94,7 @@ public class Heap<E extends Comparable<E>>
 
     public void buildHeap()
     {
-        for (int i = elements.length / 2 - 1; i >= 0; i--)
+        for (int i = elements.length -1 ; i >= 0; i--)
         {
             adjust(i, elements.length);
         }

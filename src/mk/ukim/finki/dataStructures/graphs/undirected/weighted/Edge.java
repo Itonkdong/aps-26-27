@@ -1,21 +1,31 @@
 package mk.ukim.finki.dataStructures.graphs.undirected.weighted;
 
-public class Edge {
+import java.util.Objects;
+
+public class Edge
+{
     private int fromVertex, toVertex;
     private int weight;
-    public Edge(int from, int to, int weight) {
+
+    public Edge(int from, int to, int weight)
+    {
         this.fromVertex = from;
         this.toVertex = to;
         this.weight = weight;
     }
 
-    public int getFrom() {
+    public int getFrom()
+    {
         return this.fromVertex;
     }
-    public int getTo() {
+
+    public int getTo()
+    {
         return this.toVertex;
     }
-    public int getWeight() {
+
+    public int getWeight()
+    {
         return this.weight;
     }
 }

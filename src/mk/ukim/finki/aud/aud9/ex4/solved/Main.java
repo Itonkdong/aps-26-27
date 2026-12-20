@@ -8,10 +8,12 @@ public class Main
     {
         runCase(1, new String[]{"######", "# # ##", "# # S#", "# # ##", "# E  #", "######"},
                 List.of("2,4", "2,3", "3,3", "4,3", "4,2"));
-        runCase(2, new String[]{"SE"}, List.of("0,0", "0,1"));
-        runCase(3, new String[]{"S", " ", "E"}, List.of("0,0", "1,0", "2,0"));
-        runCase(4, new String[]{"S  #", "# ##", "#  E"}, List.of("0,0", "0,1", "1,1", "2,1", "2,2", "2,3"));
-        runCase(5, new String[]{"E##", "  #", "# S"}, List.of("2,2", "2,1", "1,1", "1,0", "0,0"));
+        runCase(2, new String[]{"####", "#SE#", "####"}, List.of("1,1", "1,2"));
+        runCase(3, new String[]{"###", "#S#", "# #", "#E#", "###"}, List.of("1,1", "2,1", "3,1"));
+        runCase(4, new String[]{"######", "#S  ##", "## ###", "##  E#", "######"},
+                List.of("1,1", "1,2", "2,2", "3,2", "3,3", "3,4"));
+        runCase(5, new String[]{"#####", "#E###", "#  ##", "## S#", "#####"},
+                List.of("3,3", "3,2", "2,2", "2,1", "1,1"));
     }
 
     private static void runCase(int number, String[] rows, List<String> expected)

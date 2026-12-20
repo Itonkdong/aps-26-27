@@ -11,8 +11,9 @@ import java.util.List;
  * the starting cell to the exit.</p>
  *
  * <h3>Input and Result</h3>
- * <p>The maze is given as rows of equal length. The character {@code #} is
- * a wall, space is an open cell, {@code S} is the start, and {@code E} is the exit.
+ * <p>The maze is given as rows of equal length and is surrounded on all four
+ * sides by {@code #} walls. A space is an open cell, {@code S} is the start,
+ * and {@code E} is the exit.
  * Movement is allowed between open cells sharing a side. List the route in
  * order from {@code S} to {@code E}, including both endpoints. Use zero-based
  * {@code row,column} coordinates.</p>

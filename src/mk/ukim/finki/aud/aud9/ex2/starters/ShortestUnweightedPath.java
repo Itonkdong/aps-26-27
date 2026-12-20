@@ -1,6 +1,6 @@
 package mk.ukim.finki.aud.aud9.ex2.starters;
 
-import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyListGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyListGraph;
 
 /**
  * <h2>Exercise 2: Fewest Roads Between Cities</h2>

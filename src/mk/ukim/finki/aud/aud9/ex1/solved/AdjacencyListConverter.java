@@ -1,7 +1,9 @@
 package mk.ukim.finki.aud.aud9.ex1.solved;
 
-import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyListGraph;
-import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyMatrixGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyListGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyMatrixGraph;
+
+import java.util.List;
 
 /**
  * <h2>Exercise 1: Convert an Adjacency Matrix to a List</h2>
@@ -26,7 +28,22 @@ public class AdjacencyListConverter<T>
      */
     public AdjacencyListGraph<T> toAdjacencyList(AdjacencyMatrixGraph<T> matrix)
     {
-        // TODO: Implement this method.
-        return null;
+        AdjacencyListGraph<T> graph = new AdjacencyListGraph<>();
+
+        int vertexCount = matrix.getVertexCount();
+        for (int i = 0; i < vertexCount; i++)
+        {
+            T vertex = matrix.getVertex(i);
+            graph.addVertex(vertex);
+
+            List<T> neighbors = matrix.getNeighbors(i);
+            for (T neighbor : neighbors)
+            {
+                graph.addEdge(vertex, neighbor);
+            }
+
+        }
+
+        return graph;
     }
 }

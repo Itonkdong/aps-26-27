@@ -1,10 +1,10 @@
-package mk.ukim.finki.dataStructures.graphs.unweighted.tester;
+package mk.ukim.finki.dataStructures.graphs.undirected.unweighted.tester;
 
-import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyListGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyListGraph;
 
 import java.util.Set;
 
-public class AdjacencyListGraphTester
+public class    AdjacencyListGraphTester
 {
     public static void main(String[] args)
     {

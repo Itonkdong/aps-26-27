@@ -1,6 +1,6 @@
-package mk.ukim.finki.dataStructures.graphs.directed.tester;
+package mk.ukim.finki.dataStructures.graphs.directed.unweighted.tester;
 
-import mk.ukim.finki.dataStructures.graphs.directed.AdjacencyListGraph;
+import mk.ukim.finki.dataStructures.graphs.directed.unweighted.AdjacencyListGraph;
 
 import java.util.HashSet;
 import java.util.List;

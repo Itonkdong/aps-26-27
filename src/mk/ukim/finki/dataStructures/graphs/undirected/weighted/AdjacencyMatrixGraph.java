@@ -1,4 +1,4 @@
-package mk.ukim.finki.dataStructures.graphs.weighted;
+package mk.ukim.finki.dataStructures.graphs.undirected.weighted;
 
 import java.util.*;
 

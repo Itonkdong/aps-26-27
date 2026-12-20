@@ -1,7 +1,7 @@
 package mk.ukim.finki.aud.aud9.ex1.starters;
 
-import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyListGraph;
-import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyMatrixGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyListGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyMatrixGraph;
 
 import java.util.Arrays;
 import java.util.HashMap;

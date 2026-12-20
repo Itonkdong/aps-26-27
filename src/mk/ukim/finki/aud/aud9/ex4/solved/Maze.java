@@ -1,5 +1,8 @@
 package mk.ukim.finki.aud.aud9.ex4.solved;
 
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyListGraph;
+
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -11,8 +14,9 @@ import java.util.List;
  * the starting cell to the exit.</p>
  *
  * <h3>Input and Result</h3>
- * <p>The maze is given as rows of equal length. The character {@code #} is
- * a wall, space is an open cell, {@code S} is the start, and {@code E} is the exit.
+ * <p>The maze is given as rows of equal length and is surrounded on all four
+ * sides by {@code #} walls. A space is an open cell, {@code S} is the start,
+ * and {@code E} is the exit.
  * Movement is allowed between open cells sharing a side. List the route in
  * order from {@code S} to {@code E}, including both endpoints. Use zero-based
  * {@code row,column} coordinates.</p>
@@ -30,7 +34,66 @@ public class Maze
      */
     public List<String> findPath(String[] rows)
     {
-        // TODO: Implement this method.
-        return List.of();
+        AdjacencyListGraph<String> graph = new AdjacencyListGraph<>();
+        String start = "";
+        String end = "";
+
+        for (int i = 0; i < rows.length; i++)
+        {
+            String[] cells = rows[i].split("");
+            for (int j = 0; j < cells.length; j++)
+            {
+                if (cells[j].equals("#")) continue;
+
+                String cell = getRepresentation(cells[j], i, j);
+
+                if (cell.equals("S"))
+                {
+                    start = getRepresentation(" ", i, j);
+                }
+
+                if (cell.equals("E"))
+                {
+                    end = getRepresentation(" ", i, j);
+                }
+
+                String leftCell = getRepresentation(cells[j - 1], i, j - 1);
+                String rightCell = getRepresentation(cells[j + 1], i, j + 1);
+                String upCell = getRepresentation(rows[i - 1].split("")[j], i - 1, j);
+                String downCell = getRepresentation(rows[i + 1].split("")[j], i + 1, j);
+
+
+                for (String neighbourCell : Arrays.asList(leftCell, rightCell, upCell, downCell))
+                {
+                    if (neighbourCell == null)
+                    {
+                        continue;
+                    }
+
+                    graph.addEdge(cell, neighbourCell);
+                }
+            }
+        }
+
+        List<String> path = graph.DFSPath("S", "E");
+
+        path.removeFirst();
+        path.addFirst(start);
+        path.removeLast();
+        path.addLast(end);
+
+        return path;
+    }
+
+    public String getRepresentation(String cell, int i, int j)
+    {
+        if (cell.equals("#")) return null;
+
+        if (cell.equals("S") || cell.equals("E"))
+        {
+            return cell;
+        }
+
+        return String.format("%d,%d", i, j);
     }
 }

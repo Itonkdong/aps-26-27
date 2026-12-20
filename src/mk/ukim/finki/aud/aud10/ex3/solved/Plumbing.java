@@ -1,6 +1,6 @@
 package mk.ukim.finki.aud.aud10.ex3.solved;
 
-import mk.ukim.finki.dataStructures.graphs.weighted.AdjacencyListGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.weighted.AdjacencyListGraph;
 
 import java.util.List;
 

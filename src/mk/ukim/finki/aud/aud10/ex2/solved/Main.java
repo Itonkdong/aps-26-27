@@ -1,7 +1,7 @@
 package mk.ukim.finki.aud.aud10.ex2.solved;
 
-import mk.ukim.finki.dataStructures.graphs.weighted.AdjacencyMatrixGraph;
-import mk.ukim.finki.dataStructures.graphs.weighted.Edge;
+import mk.ukim.finki.dataStructures.graphs.undirected.weighted.AdjacencyMatrixGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.weighted.Edge;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

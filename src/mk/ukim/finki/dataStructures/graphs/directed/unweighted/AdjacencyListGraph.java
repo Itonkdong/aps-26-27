@@ -1,7 +1,6 @@
-package mk.ukim.finki.dataStructures.graphs.unweighted;
+package mk.ukim.finki.dataStructures.graphs.directed.unweighted;
 
 import java.util.*;
-import java.util.Map.Entry;
 
 public class AdjacencyListGraph<T> {
     private Map<T, Set<T>> adjacencyList;
@@ -33,16 +32,12 @@ public class AdjacencyListGraph<T> {
         addVertex(destination);
 
         adjacencyList.get(source).add(destination);
-        adjacencyList.get(destination).add(source); // for undirected graph
     }
 
     // Remove an edge from the graph
     public void removeEdge(T source, T destination) {
         if (adjacencyList.containsKey(source)) {
             adjacencyList.get(source).remove(destination);
-        }
-        if (adjacencyList.containsKey(destination)) {
-            adjacencyList.get(destination).remove(source); // for undirected graph
         }
     }
 
@@ -89,6 +84,41 @@ public class AdjacencyListGraph<T> {
         }
     }
 
+    public void printPath(T source, T destination) {
+        Set<T> visited = new HashSet<>();
+        Stack<T> stack = new Stack<>();
+
+        stack.push(source);
+        visited.add(source);
+        while (!stack.isEmpty() && !stack.peek().equals(destination)) {
+            T vertex = stack.peek();
+
+            boolean f = true;
+            for(T neighbor: getNeighbors(vertex)) {
+                if(!visited.contains(neighbor)) {
+                    stack.push(neighbor);
+                    visited.add(neighbor);
+                    f = false;
+                    break;
+                }
+            }
+
+            if(f) {
+                stack.pop();
+            }
+        }
+
+        Stack<T> path = new Stack<>();
+
+        while(!stack.isEmpty()) {
+            path.push(stack.pop());
+        }
+
+        while(!path.isEmpty()) {
+            System.out.print(path.pop() + " ");
+        }
+    }
+
     public void BFS(T startVertex) {
         Set<T> visited = new HashSet<>();
         Queue<T> queue = new LinkedList<>();
@@ -109,15 +139,39 @@ public class AdjacencyListGraph<T> {
         }
     }
 
-    /** Returns the labels of all vertices, including isolated vertices. */
-    public Set<T> getVertices() {
-        return new HashSet<>(adjacencyList.keySet());
+    // DFS utility function used for topological sorting
+    private void topologicalSortUtil(T vertex, Set<T> visited, Stack<T> stack) {
+        visited.add(vertex);
+        for (T neighbor : getNeighbors(vertex)) {
+            if (!visited.contains(neighbor)) {
+                topologicalSortUtil(neighbor, visited, stack);
+            }
+        }
+        stack.push(vertex);
     }
+
+    public List<T> topologicalSort() {
+        Stack<T> stack = new Stack<>();
+        Set<T> visited = new HashSet<>();
+
+        for (T vertex : adjacencyList.keySet()) {
+            if (!visited.contains(vertex)) {
+                topologicalSortUtil(vertex, visited, stack);
+            }
+        }
+
+        List<T> order = new ArrayList<>();
+        while (!stack.isEmpty()) {
+            order.add(stack.pop());
+        }
+        return order;
+    }
+
 
     @Override
     public String toString() {
         String ret = new String();
-        for (Entry<T, Set<T>> vertex : adjacencyList.entrySet())
+        for (Map.Entry<T, Set<T>> vertex : adjacencyList.entrySet())
             ret += vertex.getKey() + ": " + vertex.getValue() + "\n";
         return ret;
     }

@@ -1,4 +1,4 @@
-package mk.ukim.finki.dataStructures.graphs.weighted;
+package mk.ukim.finki.dataStructures.graphs.undirected.weighted;
 
 public class Edge {
     private int fromVertex, toVertex;

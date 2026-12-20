@@ -1,7 +1,7 @@
 package mk.ukim.finki.aud.aud9.ex1.starters;
 
-import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyListGraph;
-import mk.ukim.finki.dataStructures.graphs.unweighted.AdjacencyMatrixGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyListGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.unweighted.AdjacencyMatrixGraph;
 
 /**
  * <h2>Exercise 1: Convert an Adjacency Matrix to a List</h2>

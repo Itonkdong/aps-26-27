@@ -1,6 +1,6 @@
 package mk.ukim.finki.aud.aud10.ex1.starters;
 
-import mk.ukim.finki.dataStructures.graphs.weighted.AdjacencyListGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.weighted.AdjacencyListGraph;
 
 /**
  * <h2>Exercise 1: Shortest Road Distance from Skopje</h2>

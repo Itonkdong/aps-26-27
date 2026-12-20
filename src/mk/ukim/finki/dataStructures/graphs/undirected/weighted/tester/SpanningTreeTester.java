@@ -1,7 +1,7 @@
-package mk.ukim.finki.dataStructures.graphs.weighted.tester;
+package mk.ukim.finki.dataStructures.graphs.undirected.weighted.tester;
 
-import mk.ukim.finki.dataStructures.graphs.weighted.AdjacencyMatrixGraph;
-import mk.ukim.finki.dataStructures.graphs.weighted.Edge;
+import mk.ukim.finki.dataStructures.graphs.undirected.weighted.AdjacencyMatrixGraph;
+import mk.ukim.finki.dataStructures.graphs.undirected.weighted.Edge;
 
 import java.util.List;
 
